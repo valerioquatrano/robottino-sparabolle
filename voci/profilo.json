@@ -1,0 +1,15 @@
+{
+ "personaggio": "Robottino sparabolle (voce Mimmi ZRKmc75tGxpIMNTEiwe0 con effetto retro (vocoder a 8 kHz)); Einstein spiega con voce normale",
+ "tipo": "macchina",
+ "effetto": "robot-retro",
+ "voce_narrante_files": [
+  "e-pattern-t1.mp3",
+  "e-pattern-t2.mp3",
+  "e-pattern-t3.mp3",
+  "e-pattern-t4.mp3",
+  "e-pattern-t5.mp3",
+  "e-pattern-t6.mp3",
+  "e-pattern-t7.mp3"
+ ],
+ "scelto_da": "Valerio, 18/12/2026: «ci sta che abbia la voce robotica»"
+}
