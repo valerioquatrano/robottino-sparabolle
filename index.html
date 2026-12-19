@@ -116,7 +116,7 @@ a.round{text-decoration:none}
     </svg>
     <div class="robL" id="robL"></div><div class="robR" id="robR"></div>
     <div class="push px">CLICCA PER GIOCARE</div>
-    <div class="tsub px">4 MONDI · 20 LIVELLI · GIRO INFINITO</div>
+    <div class="tsub px">3 MONDI · 9 LIVELLI</div>
   </div>
 </section>
 
@@ -1045,18 +1045,18 @@ addEventListener('keydown',e=>{
 const starSvg=(on)=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="${on?'#ffd23a':'#4a2a8a'}" stroke="#1b2340" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
 function showEnd(){const won=G.state==='won';
   if(won&&!G.endless&&!G.lezDone){G.lezDone=1;const s0=G.hearts>=3?3:G.hearts===2?2:1,k0=G.mode+'-'+G.lvl;save.stars[k0]=Math.max(save.stars[k0]||0,s0);store();lzStart(G.mode,G.lvl,showEnd);return}
-  $('#end').hidden=false;$('#endNext').hidden=won&&!G.endless&&G.lvl===5&&G.mode===4;$('#endMap').hidden=true;$('#endSc').textContent=G.score;
+  $('#end').hidden=false;$('#endNext').hidden=won&&!G.endless&&G.lvl===3&&G.mode===3;$('#endMap').hidden=true;$('#endSc').textContent=G.score;
   if(G.endless){if(G.score>save.best){save.best=G.score;store()}
     $('#endT').textContent='FINE DEL GIRO!';$('#endS').innerHTML='';$('#endP').textContent='Sei arrivato al giro '+(G.round+1)+'. Record: '+save.best;$('#endNext').textContent='ANCORA!';vo('fine_giro');return}
   if(won){const s=G.hearts>=3?3:G.hearts===2?2:1,key=G.mode+'-'+G.lvl;save.stars[key]=Math.max(save.stars[key]||0,s);store();
     $('#endT').textContent='LIVELLO SUPERATO!';$('#endS').innerHTML=[1,2,3].map(i=>starSvg(i<=s)).join('');
-    $('#endP').textContent=G.lvl<5?'Il prossimo livello è più veloce!':'Hai finito il mondo "'+WORLDS[G.mode-1].name+'"!';
-    $('#endNext').textContent=G.lvl<5?'LIVELLO '+(G.lvl+1):'MONDO '+(G.mode+1);vo(G.lvl<5?'livello_ok':'mondo_ok');if(tuttiFatti())fineAttivita()}
+    $('#endP').textContent=G.lvl<3?'Il prossimo livello è più veloce!':'Hai finito il mondo "'+WORLDS[G.mode-1].name+'"!';
+    $('#endNext').textContent=G.lvl<3?'LIVELLO '+(G.lvl+1):'MONDO '+(G.mode+1);vo(G.lvl<3?'livello_ok':'mondo_ok');if(tuttiFatti())fineAttivita()}
   else{$('#endT').textContent='CUORI FINITI!';$('#endS').innerHTML='';$('#endP').textContent='Ci sei quasi: riprova!';$('#endNext').textContent='RIPROVA';vo('cuori_finiti')}
 }
 
 /* ---------- fine di tutto il gioco: il menu (ej.js) sa che è finito da robottino-finita e manda la consegna di Einstein col video ---------- */
-const tuttiFatti=()=>[1,2,3,4].every(w=>[1,2,3,4,5].every(l=>(save.stars[w+'-'+l]||0)>0));
+const tuttiFatti=()=>[1,2,3].every(w=>[1,2,3].every(l=>(save.stars[w+'-'+l]||0)>0));
 function fineAttivita(){
   try{localStorage.setItem('robottino-finita','1')}catch(e){}
   if(window.EJ){const sc=document.createElement('script');sc.src='/giochi-junior/badge.js';
@@ -1066,7 +1066,7 @@ window.PREMIAZIONE=(b)=>{$('#premioSvg').innerHTML=b[2];$('#premioNome').textCon
 $('#premioOk').onclick=()=>{$('#premio').hidden=true};
 $('#endNext').onclick=()=>{$('#end').hidden=true;
   if(G.endless)return newGame({mode:1,lvl:1,endless:true});
-  if(G.state==='won'){if(G.lvl<5)newGame({mode:G.mode,lvl:G.lvl+1});else if(G.mode<4)newGame({mode:G.mode+1,lvl:1});else openMap()}else newGame({mode:G.mode,lvl:G.lvl})};
+  if(G.state==='won'){if(G.lvl<3)newGame({mode:G.mode,lvl:G.lvl+1});else if(G.mode<3)newGame({mode:G.mode+1,lvl:1});else openMap()}else newGame({mode:G.mode,lvl:G.lvl})};
 $('#endAgain').onclick=()=>{$('#end').hidden=true;G.endless?newGame({mode:1,lvl:1,endless:true}):newGame({mode:G.mode,lvl:G.lvl})};
 $('#endMap').onclick=()=>openMap();$('#back').onclick=()=>{stopVo();musicStop();location.href='/giochi-junior/'};
 $('#endless').onclick=()=>{AC();$('#home').hidden=true;newGame({mode:1,lvl:1,endless:true})};
@@ -1081,9 +1081,9 @@ const THUMB=[
   `<svg viewBox="0 0 110 110"><rect width="110" height="110" fill="#27c6d8"/><circle cx="18" cy="24" r="16" fill="#ffb04a" stroke="#1b2340" stroke-width="3" stroke-dasharray="6 3"/><rect x="0" y="92" width="110" height="18" fill="#5b6b82" stroke="#1b2340" stroke-width="3"/><path d="M30 46h50l-7 30H37z" fill="#ff4757" stroke="#1b2340" stroke-width="3"/><circle cx="55" cy="30" r="11" fill="#ff4757" stroke="#1b2340" stroke-width="2.5"/></svg>`
 ];
 const lockSvg='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="#fff" stroke="#1b2340" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1b2340" stroke-width="2.4"/></svg>';
-function nextLv(){for(let w=1;w<=4;w++)for(let l=1;l<=5;l++)if(!(save.stars[w+'-'+l]>0))return{mode:w,lvl:l};return null}
+function nextLv(){for(let w=1;w<=3;w++)for(let l=1;l<=3;l++)if(!(save.stars[w+'-'+l]>0))return{mode:w,lvl:l};return null}
 function openMap(first){musicStop();stopVo();G=null;proj=null;$('#titleScr').hidden=true;$('#end').hidden=true;$('#scelta').hidden=true;$('#home').hidden=true;
-  AC();newGame(nextLv()||{mode:4,lvl:5});return;
+  AC();newGame(nextLv()||{mode:3,lvl:3});return;
   $('#bestTxt').textContent=save.best?'RECORD\n'+save.best:'';
   $('#worlds').innerHTML=WORLDS.map((w,i)=>`<div class="world"><span class="ribbon">${w.name}</span><div class="wrow"><div class="thumb">${THUMB[i]}</div><div style="flex:1"><p class="wtxt">${w.idea}</p><div class="lvls">${[1,2,3,4,5].map(l=>{const s=save.stars[(i+1)+'-'+l]||0,ok=unlocked(i+1,l);return`<button class="gl g-orange lv" data-w="${i+1}" data-l="${l}" ${ok?'':'disabled'} aria-label="Livello ${l}">${ok?l:lockSvg}<small>${ok?[1,2,3].map(i=>starSvg(i<=s)).join(''):''}</small></button>`}).join('')}</div></div></div></div>`).join('');
   document.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{AC();$('#home').hidden=true;newGame({mode:+b.dataset.w,lvl:+b.dataset.l})});
