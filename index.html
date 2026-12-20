@@ -315,7 +315,7 @@ const WORLDS=[
   {name:'La bolla intrusa',idea:'Colpisci solo le bolle che sbagliano',scene:'Spazio'},
   {name:'Il robot ubbidiente',idea:'Segui la regola SE… ALLORA',scene:'Fabbrica'}
 ];
-const GOALS={1:[6,8,8,10,10],2:[6,8,8,10,10],3:[6,8,8,10,10],4:[10,12,12,14,16]};
+const GOALS={1:[12,14,16,18,20],2:[6,8,8,10,10],3:[12,14,16,18,20],4:[10,12,12,14,16]};
 const ENDGOAL={1:2,2:2,3:2,4:5};
 
 /* ---------- stato ---------- */
@@ -941,7 +941,7 @@ M[1]={aim:true,clips:()=>['intro_1'],help:()=>['aiuto_1','aiuto_guarda'],
     for(const n of G.necks.slice())if(n.y>DANGER-10){G.necks.splice(G.necks.indexOf(n),1);n.items.forEach((it,i)=>burst(n.x0+i*n.sp,n.y,'r',5));loseHeart(CX,n.y,'Troppo in basso!')}
     const top=G.necks.reduce((m,n)=>Math.min(m,n.y),999);
     if(!G.necks.length||(G.necks.length<G.maxN&&top>TOP+100))spawnNeck(TOP+4);
-    if(!G.necks.some(n=>n.items.some(it=>it.gap&&!it.filled&&(same(it.tok,G.cur)||same(it.tok,G.next))))&&!proj){G.stuck=(G.stuck||0)+dt;if(G.stuck>1.5){G.next=pickNeeded();G.stuck=0}}else G.stuck=0;
+    if(!G.necks.some(n=>n.items.some(it=>it.gap&&!it.filled&&(same(it.tok,G.cur)||same(it.tok,G.next))))&&!proj){G.stuck=(G.stuck||0)+dt;if(G.stuck>.1){G.next=pickNeeded();G.stuck=0}}else G.stuck=0;
   },
   draw(){dangerLine(G.necks.some(n=>n.y>DANGER-110));
     for(const n of G.necks){const L=n.items.length,ox=n.shk>0?Math.sin(n.shk*50)*5:0,warn=n.y>DANGER-110;
