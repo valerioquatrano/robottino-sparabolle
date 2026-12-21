@@ -4,7 +4,7 @@
 <meta charset="utf-8"><script src="/giochi-junior/ej.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Robottino sparabolle</title>
-<meta name="claude:search" content="Robottino sparabolle: gioco arcade di coding per bambini di 7 anni, da giocare al computer con il mouse. Un robottino spara bolle in quattro mondi colorati (cielo, tramonto, spazio, fabbrica): continuare schemi, ordinare storie, trovare le bolle intruse e seguire regole SE… ALLORA. Schermata del titolo in stile arcade, mappa dei livelli con stelle, voce da bambino, cuori, combo e modalità infinita. Simile a un bubble shooter educativo.">
+<meta name="claude:search" content="Robottino sparabolle: gioco arcade di coding per bambini di 6 anni, da giocare al computer con il mouse. Un robottino spara bolle e completa la collana: guarda i colori che si ripetono (rosso, blu, rosso, blu) e spara la bolla giusta nel buco. Un solo mondo, cinque livelli, video di Einstein con esempi semplici sui pattern.">
 <style>
 /* ===== GRAFICA NOIR, stile Dylan Dog (Valerio 20/12/2026: «devi rifare tutto il gioco… tutta la grafica… con lo stile di Dylan Dog»)
    Inchiostro nero, carta crema, tratteggio, un solo rosso. Colore pieno solo sulle bolle e sulle cose da toccare.
@@ -1377,7 +1377,7 @@ const THUMB=[
 const lockSvg='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="#f2e8d0" stroke="#141414" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1b2340" stroke-width="2.4"/></svg>';
 function nextLv(){for(const w of [1])for(let l=1;l<=5;l++)if(!(save.stars[w+'-'+l]>0))return{mode:w,lvl:l};return null}
 function openMap(first){musicStop();stopVo();G=null;proj=null;$('#titleScr').hidden=true;$('#end').hidden=true;$('#scelta').hidden=true;$('#home').hidden=true;
-  AC();newGame(nextLv()||{mode:3,lvl:5});return;
+  AC();newGame(nextLv()||{mode:1,lvl:1});return;
   $('#bestTxt').textContent=save.best?'RECORD\n'+save.best:'';
   $('#worlds').innerHTML=WORLDS.map((w,i)=>i>0?'':`<div class="world"><span class="ribbon">${w.name}</span><div class="wrow"><div class="thumb">${THUMB[i]}</div><div style="flex:1"><p class="wtxt">${w.idea}</p><div class="lvls">${[1,2,3,4,5].map(l=>{const s=save.stars[(i+1)+'-'+l]||0,ok=unlocked(i+1,l);return`<button class="gl g-orange lv" data-w="${i+1}" data-l="${l}" ${ok?'':'disabled'} aria-label="Livello ${l}">${ok?l:lockSvg}<small>${ok?[1,2,3].map(i=>starSvg(i<=s)).join(''):''}</small></button>`}).join('')}</div></div></div></div>`).join('');
   document.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{AC();$('#home').hidden=true;newGame({mode:+b.dataset.w,lvl:+b.dataset.l})});
