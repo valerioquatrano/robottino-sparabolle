@@ -43,6 +43,7 @@ button:focus-visible{outline:4px dashed var(--red);outline-offset:3px}
 /* titolo: la copertina a inchiostro e una didascalia da fumetto */
 #titleScr{display:grid;place-items:end center;text-align:center;cursor:pointer;padding-bottom:5vh}
 .tWrap{position:relative;width:min(900px,100%);display:flex;flex-direction:column;align-items:center;gap:10px}
+#endless{display:none!important}
 .robL,.robR,.logo{display:none}
 @keyframes bob{50%{transform:translateY(-10px)}}
 .push{margin:0;font-family:Bangers,sans-serif;font-weight:400;font-size:clamp(24px,3.4vw,38px);letter-spacing:3px;color:var(--paper);background:var(--red);border:4px solid var(--ink);padding:6px 26px;box-shadow:6px 6px 0 var(--ink),0 0 0 3px var(--paper);transform:rotate(-1.5deg);animation:pulsa 1.2s ease-in-out infinite}
@@ -489,10 +490,10 @@ function drawTut(){
   stopBtn();
 }
 /* ---------- gli schemi che si ripetono: scelta dello schema (mondi 2, 3, 4) e lezione di scienze a fine di ogni livello (utente 18/12/2026) ---------- */
-const LEZ={"1-1": {"t": "Pari e dispari", "f": ["Dispari, pari, dispari, pari: si ripetono sempre uguali. È un pattern, uno schema che si ripete.", "I pari fanno coppie giuste. I dispari ne lasciano uno da solo. Il pattern non si ferma mai.", "Per questo, in un numero lunghissimo, guardi solo l'ultima cifra: il pattern ti dice se è pari."]}, "1-2": {"t": "Le tabelline", "f": ["Nella tabellina del 9 le cifre di ogni risultato sommano sempre 9. Questo è un pattern!", "Anche la tabellina del 5 ha un pattern: l'ultima cifra fa 5, 0, 5, 0, e poi ricomincia.", "Le tabelline sono pattern. Così controlli in fretta: 72 sì (7+2=9), 74 no (7+4=11)."]}, "1-3": {"t": "Fibonacci e girasole", "f": ["Parti da 1 e 1, poi somma gli ultimi due: 2, 3, 5, 8, 13, 21. Questo è il pattern!", "Il girasole nasconde lo stesso pattern: le sue spirali di semi sono 34 o 55, numeri della serie.", "Ogni seme nasce girato di 137 gradi. Questo pattern lascia i semi vicini, senza buchi."]}, "1-4": {"t": "Il fiocco di neve", "f": ["Il fiocco di neve ha sei bracci tutti uguali. Lo stesso disegno si ripete sei volte: è un pattern.", "Il ghiaccio si dispone a esagono, sempre uguale. Per questo i bracci sono sei.", "Il pattern c'è sempre, ma ogni fiocco ha dettagli suoi. Due fiocchi uguali non esistono quasi mai."]}, "1-5": {"t": "Le onde del suono", "f": ["Il suono è un'onda: un pezzetto che si ripete sempre uguale. Questo è un pattern.", "Onda lenta: suono grave, come un tamburo. Onda veloce: suono acuto, come una campanella.", "La nota La ripete il suo pattern 440 volte al secondo. Ogni suono ha il suo pattern."]}, "2-1": {"t": "Giorno e notte", "f": ["La Terra gira su se stessa in 24 ore. Ogni giro è uguale al giro prima.", "Metà Terra guarda il Sole ed è giorno. L'altra metà è notte. Il giro si ripete: è un pattern.", "Giorno, notte, giorno, notte: uno schema che si ripete. Anche il tuo sonno segue questo pattern."]}, "2-2": {"t": "Le stagioni", "f": ["La Terra gira intorno al Sole in un anno, circa 365 giorni. Poi ricomincia: è un pattern.", "La Terra è inclinata di 23 gradi: d'estate il Sole arriva più dritto, d'inverno più di lato.", "Giro e inclinazione non cambiano, quindi le stagioni tornano sempre nello stesso ordine."]}, "2-3": {"t": "Le fasi della Luna", "f": ["La Luna gira intorno alla Terra e il Sole ne illumina sempre metà. Noi la vediamo da angoli diversi.", "Vediamo luna nuova, crescente, piena e calante. Dopo 29 giorni e mezzo si ricomincia: è un pattern.", "Con questo pattern sono nati i primi calendari. La Luna fa salire e scendere anche le maree."]}, "2-4": {"t": "Il ciclo dell'acqua", "f": ["Il Sole scalda il mare e l'acqua sale come vapore. Poi il giro ricomincia sempre: è un pattern.", "In alto il vapore forma le nuvole. Poi l'acqua ricade come pioggia o neve.", "I fiumi riportano l'acqua al mare e il giro ricomincia. Il pattern dell'acqua non finisce mai!"]}, "2-5": {"t": "Il battito del cuore", "f": ["Il cuore batte sempre allo stesso ritmo: 70-100 battiti al minuto. Il ritmo che si ripete è un pattern.", "Il medico lo registra con una linea che ripete sempre la stessa forma. È il pattern del cuore.", "Se la forma cambia, il pattern si rompe. Il medico lo vede e capisce che qualcosa non va."]}, "3-1": {"t": "La tavola periodica", "f": ["Nel 1869 uno scienziato mise in fila i mattoni della materia: certe proprietà tornavano a intervalli regolari.", "Questo è un pattern! Dove ne mancava un pezzo, scrisse: qui c'è un mattone da scoprire.", "Aveva ragione: i mattoni mancanti furono trovati. Un pattern ti fa prevedere ciò che manca."]}, "3-2": {"t": "Pianeti lontani", "f": ["La luce di una stella lontana è quasi sempre uguale. Gli astronomi la guardano ogni giorno.", "A intervalli regolari si abbassa un poco: un pianeta le passa davanti. Questo è un pattern.", "Cercando questo pattern, il telescopio Kepler ha scoperto migliaia di pianeti."]}, "3-4": {"t": "I cristalli", "f": ["In un cristallo, come il sale, gli atomi stanno in file che si ripetono in ogni direzione.", "È un pattern: per questo i granelli di sale sono piccoli cubi, tutti uguali.", "Se nel pattern c'è un atomo diverso, è un difetto. Il rubino è rosso per qualche atomo di cromo."]}, "4-2": {"t": "I cicli", "f": ["Per disegnare un quadrato il robot fa quattro volte la stessa cosa: avanti e gira. È un pattern.", "Invece di otto istruzioni ne scrive due: ripeti quattro volte. Il ciclo è il pattern scritto in breve.", "Il computer ripete lo stesso pattern miliardi di volte in un secondo, senza stancarsi."]}, "4-3": {"t": "Il codice binario", "f": ["Un computer ha solo due cifre: 0 e 1, cioè spento e acceso. Con quelle fa tutto.", "Ogni posto vale il doppio del precedente: 1, 2, 4, 8, 16... È un pattern che raddoppia sempre.", "Con otto interruttori il computer scrive una lettera: 01000001 è 65, cioè la A."]}, "4-4": {"t": "Comprimere i file", "f": ["Una foto ha milioni di puntini. Se mille di fila sono azzurri, sono tutti uguali: è un pattern.", "Il computer scrive solo: azzurro, mille volte. Così il file pesa meno.", "Per questo un file ZIP è più piccolo. Più pattern ci sono, più spazio si risparmia."]}, "4-5": {"t": "Le macchine che imparano", "f": ["Per insegnare a un computer cos'è un gatto, gli mostri migliaia di foto di gatti.", "Il computer cerca cosa hanno in comune: orecchie a punta, baffi, muso. Quello è il pattern del gatto.", "Così il telefono riconosce i volti e la voce. Anche tu, giocando, hai trovato i pattern!"]}};
+const LEZ={"1-1": {"t": "Il giorno e la notte", "f": ["Guarda: sole, luna, sole, luna.", "Dopo il giorno arriva la notte.", "Una cosa che torna uguale è un pattern."]}, "1-2": {"t": "La maglietta a righe", "f": ["Questa maglietta ha righe rosse e blu.", "Rossa, blu, rossa, blu, rossa, blu.", "Sai che cosa viene dopo. Questo è un pattern."]}, "1-3": {"t": "Il tamburo", "f": ["Senti il tamburo: pum, pum, piano.", "Pum, pum, piano. Pum, pum, piano.", "Dopo due pum arriva piano. Questo è un pattern."]}, "1-4": {"t": "I giorni della settimana", "f": ["Lunedì, martedì, mercoledì, giovedì, venerdì.", "Sabato e domenica. Poi si ricomincia.", "La settimana gira in tondo. È un pattern."]}, "1-5": {"t": "La collana di perline", "f": ["Einstein fa una collana: gialla, blu, gialla, blu.", "Adesso sa che la prossima è gialla.", "Gli scienziati cercano i pattern per capire il mondo."]}};
 /* ===== 1) scelta dello schema: prima di ogni livello dei mondi 2, 3 e 4 il bambino trova il pezzo che si ripete; la difficoltà sale col livello ===== */
 const SCH_POOL={2:['sole','luna','nuvola','pioggia','fiore','albero'],3:['cane','gatto','coniglio','mucca','cavallo','leone'],4:['mela','banana','pizza','formaggio','carota','uva']};
-const SCH_T=[['AB'],['AAB','ABB'],['ABC'],['AABB','ABAC','ABCC'],['ABCD','AABC','ABCB']];
+const SCH_T=[['AB'],['AAB','ABB'],['ABC'],['AABB','ABAC','ABCC'],['AABC','ABCB']];
 function schMake(){
   const w=G.mode,l=G.lvl,tpl=pick(SCH_T[l-1]),letters=[...new Set(tpl)];
   const cs=shuffle(['r','b','y','g','v','o']),es=shuffle(SCH_POOL[w].slice());
@@ -908,9 +909,9 @@ function drawHint(){if(!G||G.eins||!(G.hint>0)||G.state!=='play')return;const p=
     const y=h.y-h.r-22-Math.abs(p)*10;ctx.fillStyle='#ffd23a';ctx.beginPath();ctx.moveTo(h.x,y+18);ctx.lineTo(h.x-14,y);ctx.lineTo(h.x-6,y);ctx.lineTo(h.x-6,y-16);ctx.lineTo(h.x+6,y-16);ctx.lineTo(h.x+6,y);ctx.lineTo(h.x+14,y);ctx.closePath();ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=INK;ctx.stroke()}}
 const M={};
 function makeUnit(l){
-  const tpl=pick([['AB'],['AB','AAB','ABB','ABC'],['AB','ABC','AAB','ABB'],['ABC','AABB','ABCC','ABAC'],['AABB','ABCB','ABBC','AABC','ABCD']][l-1]);
+  const tpl=l<=3?'AB':pick(['AAB','ABB']);
   const letters=[...new Set(tpl)],cs=shuffle(['r','b','y','g','v','o']),es=shuffle(pick([SEA,FRU]));
-  const kind=l<=2?'col':l===3?pick(['emo','col']):l===4?pick(['col','emo','mix']):pick(['mix','emo','mix','col']);
+  const kind='col';
   let toks;
   if(kind==='col')toks=letters.map((_,i)=>T(cs[i]));
   else if(kind==='emo')toks=letters.map((_,i)=>T('w',es[i]));
@@ -918,10 +919,9 @@ function makeUnit(l){
   const map={};letters.forEach((c,i)=>map[c]=toks[i]);return[...tpl].map(c=>map[c]);
 }
 function spawnNeck(y){
-  const l=G.lvl,u=makeUnit(l),ul=u.length;let L=Math.max(6,ul*2);if(l>=3)L+=Math.floor(Math.random()*ul);L=Math.min(9,L);
+  const l=G.lvl,u=makeUnit(l),ul=u.length;let L=ul===2?6:6;
   const items=Array.from({length:L},(_,i)=>({tok:u[i%ul],gap:false,filled:false}));
-  if(l<=2)items[L-1].gap=true;
-  else{const ng=[1,1,1,2,Math.random()<.5?2:3][l-1];shuffle(Array.from({length:L-ul},(_,i)=>i+ul)).slice(0,ng).forEach(p=>items[p].gap=true)}
+  items[L-1].gap=true
   G.necks.push({y,items,sp:70,x0:CX-(L-1)*35,shk:0});
 }
 function pickTok(){
@@ -931,7 +931,7 @@ function pickTok(){
 }
 function pickNeeded(){const need=[];for(const n of G.necks)for(const it of n.items)if(it.gap&&!it.filled)need.push(it.tok);return need.length?pick(need):pickTok()}
 M[1]={aim:true,clips:()=>['intro_1'],help:()=>['aiuto_1','aiuto_guarda'],
-  init(){G.necks=[];G.maxN=1;G.nsp=[5,6.5,8,9.5,11][G.lvl-1]*G.boost;spawnNeck(TOP+10);G.cur=pickTok();G.next=pickTok()},
+  init(){G.necks=[];G.maxN=1;G.nsp=5*G.boost;spawnNeck(TOP+10);G.cur=pickTok();G.next=pickTok()},
   update(dt){
     if(G.eins){ecUpdate(dt);return}
     G.pt=(G.pt||0)+dt;
@@ -1338,19 +1338,19 @@ function showEnd(){const won=G.state==='won';
   if(won&&!G.endless&&!G.lezDone){G.lezDone=1;const s0=G.hearts>=3?3:G.hearts===2?2:1,k0=G.mode+'-'+G.lvl;save.stars[k0]=Math.max(save.stars[k0]||0,s0);store();lzStart(G.mode,G.lvl,showEnd);return}
   if(won&&!G.endless){const s=G.hearts>=3?3:G.hearts===2?2:1,key=G.mode+'-'+G.lvl;save.stars[key]=Math.max(save.stars[key]||0,s);store();
     if(tuttiFatti())fineAttivita(); /* niente «livello superato» né «rigioca»: si passa subito avanti (utente 20/12/2026) */
-    if(G.lvl<5)newGame({mode:G.mode,lvl:G.lvl+1});else if(G.mode<3)newGame({mode:G.mode===1?3:G.mode+1,lvl:1});else openMap();return}
+    if(G.lvl<5)newGame({mode:G.mode,lvl:G.lvl+1});else openMap();return}
   $('#end').hidden=false;$('#endNext').hidden=won&&!G.endless&&G.lvl===3&&G.mode===3;$('#endMap').hidden=true;$('#endSc').textContent=G.score;
   if(G.endless){if(G.score>save.best){save.best=G.score;store()}
     $('#endT').textContent='FINE DEL GIRO!';$('#endS').innerHTML='';$('#endP').textContent='Sei arrivato al giro '+(G.round+1)+'. Record: '+save.best;$('#endNext').textContent='ANCORA!';vo('fine_giro');return}
   if(won){const s=G.hearts>=3?3:G.hearts===2?2:1,key=G.mode+'-'+G.lvl;save.stars[key]=Math.max(save.stars[key]||0,s);store();
     $('#endT').textContent='LIVELLO SUPERATO!';$('#endS').innerHTML=[1,2,3].map(i=>starSvg(i<=s)).join('');
-    $('#endP').textContent=G.lvl<5?'Il prossimo livello è più veloce!':'Hai finito il mondo "'+WORLDS[G.mode-1].name+'"!';
+    $('#endP').textContent=G.lvl<5?'Bravo!':'Hai finito il mondo "'+WORLDS[G.mode-1].name+'"!';
     $('#endNext').textContent=G.lvl<5?'LIVELLO '+(G.lvl+1):'MONDO '+(G.mode===1?2:G.mode+1);vo(G.lvl<5?'livello_ok':'mondo_ok');if(tuttiFatti())fineAttivita()}
   else{$('#endT').textContent='CUORI FINITI!';$('#endS').innerHTML='';$('#endP').textContent='Ci sei quasi: riprova!';$('#endNext').textContent='RIPROVA';vo('cuori_finiti')}
 }
 
 /* ---------- fine di tutto il gioco: il menu (ej.js) sa che è finito da robottino-finita e manda la consegna di Einstein col video ---------- */
-const tuttiFatti=()=>[1,3].every(w=>[1,2,3,4,5].every(l=>(save.stars[w+'-'+l]||0)>0));
+const tuttiFatti=()=>[1].every(w=>[1,2,3,4,5].every(l=>(save.stars[w+'-'+l]||0)>0));
 function fineAttivita(){
   try{localStorage.setItem('robottino-finita','1')}catch(e){}
   if(window.EJ){const sc=document.createElement('script');sc.src='/giochi-junior/badge.js';
@@ -1375,11 +1375,11 @@ const THUMB=[
   `<svg viewBox="0 0 110 110"><rect width="110" height="110" fill="#27c6d8"/><circle cx="18" cy="24" r="16" fill="#ffb04a" stroke="#1b2340" stroke-width="3" stroke-dasharray="6 3"/><rect x="0" y="92" width="110" height="18" fill="#5b6b82" stroke="#1b2340" stroke-width="3"/><path d="M30 46h50l-7 30H37z" fill="#ff4757" stroke="#1b2340" stroke-width="3"/><circle cx="55" cy="30" r="11" fill="#ff4757" stroke="#1b2340" stroke-width="2.5"/></svg>`
 ];
 const lockSvg='<svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="#f2e8d0" stroke="#141414" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#1b2340" stroke-width="2.4"/></svg>';
-function nextLv(){for(const w of [1,3])for(let l=1;l<=5;l++)if(!(save.stars[w+'-'+l]>0))return{mode:w,lvl:l};return null}
+function nextLv(){for(const w of [1])for(let l=1;l<=5;l++)if(!(save.stars[w+'-'+l]>0))return{mode:w,lvl:l};return null}
 function openMap(first){musicStop();stopVo();G=null;proj=null;$('#titleScr').hidden=true;$('#end').hidden=true;$('#scelta').hidden=true;$('#home').hidden=true;
   AC();newGame(nextLv()||{mode:3,lvl:5});return;
   $('#bestTxt').textContent=save.best?'RECORD\n'+save.best:'';
-  $('#worlds').innerHTML=WORLDS.map((w,i)=>i===1?'':`<div class="world"><span class="ribbon">${w.name}</span><div class="wrow"><div class="thumb">${THUMB[i]}</div><div style="flex:1"><p class="wtxt">${w.idea}</p><div class="lvls">${[1,2,3,4,5].map(l=>{const s=save.stars[(i+1)+'-'+l]||0,ok=unlocked(i+1,l);return`<button class="gl g-orange lv" data-w="${i+1}" data-l="${l}" ${ok?'':'disabled'} aria-label="Livello ${l}">${ok?l:lockSvg}<small>${ok?[1,2,3].map(i=>starSvg(i<=s)).join(''):''}</small></button>`}).join('')}</div></div></div></div>`).join('');
+  $('#worlds').innerHTML=WORLDS.map((w,i)=>i>0?'':`<div class="world"><span class="ribbon">${w.name}</span><div class="wrow"><div class="thumb">${THUMB[i]}</div><div style="flex:1"><p class="wtxt">${w.idea}</p><div class="lvls">${[1,2,3,4,5].map(l=>{const s=save.stars[(i+1)+'-'+l]||0,ok=unlocked(i+1,l);return`<button class="gl g-orange lv" data-w="${i+1}" data-l="${l}" ${ok?'':'disabled'} aria-label="Livello ${l}">${ok?l:lockSvg}<small>${ok?[1,2,3].map(i=>starSvg(i<=s)).join(''):''}</small></button>`}).join('')}</div></div></div></div>`).join('');
   document.querySelectorAll('.lv').forEach(b=>b.onclick=()=>{AC();$('#home').hidden=true;newGame({mode:+b.dataset.w,lvl:+b.dataset.l})});
 }
 $('#robL').hidden=true;$('#robR').hidden=true;document.querySelector('svg.logo').style.display='none';$('#titleScr').style.cursor='default';document.querySelector('.push').style.cursor='pointer';$('#titleScr').style.background='#141414 url('+DISEGNI['copertina']+') center/contain no-repeat'
