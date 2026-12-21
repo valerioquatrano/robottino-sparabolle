@@ -287,7 +287,7 @@ function vo(names,cb){const L0=[].concat(names);
   stopVo();const tok=voTok,list=L0;
   if(!voice){if(cb)setTimeout(()=>{if(tok===voTok)cb()},500);return}
   let i=0;const next=()=>{if(tok!==voTok)return;if(i>=list.length){voCur=null;duck(false);talkT=0;if(cb)cb();return}
-    const a=(n=>new Audio((window.VOCI&&VOCI[n])||'audio/voci/'+n+'.mp3'))(list[i++]);voCur=a;a.onended=next;a.onerror=next;duck(true);talkT=99;a.play().catch(next)};next()}
+    const a=(n=>new Audio((window.VOCI&&VOCI[n])||'audio/voci/'+n+'.mp3'))(list[i++]);a.volume=list[i-1]==='scegli'?.4:1;voCur=a;a.onended=next;a.onerror=next;duck(true);talkT=99;a.play().catch(next)};next()}
 
 /* ---------- contenuti ---------- */
 const SEA=['pesce','polpo','granchio','pesce2','conchiglia','balena'],FRU=['mela','banana','uva','fragola','anguria','pera'];
