@@ -102,6 +102,7 @@ a.round{text-decoration:none}
 #lzC{position:absolute;left:11.46%;width:77.08%;top:73.33%;margin:0;font:700 2.3cqw/2.9cqw "Comic Neue",sans-serif;color:var(--ink);max-height:5.9cqw;overflow:hidden}
 #lzStop,#lzOk{cursor:pointer}#lzStop img,#lzOk img{width:100%;height:100%;display:block}
 #lzDots{position:absolute;left:40.4%;top:88.9%;display:flex;gap:.625cqw}#lzDots img{width:2.5cqw;height:2.5cqw;display:block}
+#premioRob.balla{animation:ballo .5s ease-in-out infinite;transform-origin:50% 100%}@keyframes ballo{0%{transform:translateY(0) rotate(-9deg)}25%{transform:translateY(-14px) rotate(0)}50%{transform:translateY(0) rotate(9deg)}75%{transform:translateY(-14px) rotate(0)}100%{transform:translateY(0) rotate(-9deg)}}
 #lzOk:not([hidden]){animation:lzp 1s ease-in-out infinite}@keyframes lzp{50%{transform:scale(1.08)}}
 #scelta:not([hidden]){display:grid!important}
 #scelta .tWrap{flex-direction:row;align-items:flex-end;gap:2.5%}
@@ -159,7 +160,7 @@ a.round{text-decoration:none}
 </section>
 
 <section class="over" id="lez" hidden style="z-index:46;display:none;place-items:center;text-align:center"><div class="lzw"><img class="lx" src="img/lz/lo-sapevi-sfondo.svg" style="left:0;top:0;width:100%;height:100%" alt=""><img class="lx" src="img/dd/lo-sapevi-nastro.png" style="left:35%;top:1.11%;width:30%" alt="LO SAPEVI?"><h2 id="lzT"></h2><img class="lx" id="lzImg" style="left:22.5%;top:20.74%;width:55%;height:51.3%" alt="Disegno della lezione"><img class="lx" src="img/lz/lo-sapevi-cornice.svg" style="left:22.5%;top:20.74%;width:55%;height:51.3%" alt=""><p id="lzC"></p><button class="lx" id="lzStop" aria-label="Salta la lezione" style="left:31.9%;top:85.2%;width:7.5%;height:13.3%"><img src="img/lz/bottone-stop.svg" alt=""></button><span id="lzDots"><img src="img/lz/puntino-spento.svg" alt=""><img src="img/lz/puntino-spento.svg" alt=""><img src="img/lz/puntino-spento.svg" alt=""></span><button class="lx" id="lzOk" hidden aria-label="AVANTI" style="left:51.4%;top:85.8%;width:16.7%;height:13.3%"><img src="img/lz/bottone-avanti.svg" alt=""></button></div></section>
-<section class="over" id="premio" hidden style="z-index:50"><div class="box"><span class="ribbon">BRAVO!</span><div id="premioSvg" style="width:min(320px,80%);margin:0 auto 8px"></div><p id="premioNome" class="lg" style="font-size:28px;margin:6px 0 16px"></p><div class="row"><button class="gl g-green" id="premioOk">OK</button></div></div></section>
+<section class="over" id="premio" hidden style="z-index:50"><div class="box"><span class="ribbon">BRAVO!</span><div id="premioSvg" style="width:min(320px,80%);margin:0 auto 8px"></div><img id="premioRob" alt="" style="display:none;width:110px;height:auto;margin:0 auto 6px"><p id="premioNome" class="lg" style="font-size:28px;margin:6px 0 16px"></p><div class="row"><button class="gl g-green" id="premioOk">OK</button></div></div></section>
 
 <section class="over" id="end" hidden>
   <div class="box">
@@ -1359,7 +1360,7 @@ function fineAttivita(){
   try{localStorage.setItem('robottino-finita','1')}catch(e){} /* è ej.js a mostrare il badge una sola volta e poi il video di Einstein */
 }
 /* la consegna disegnata dal gioco: la chiama ej.js e dopo, da solo, parte il video di Einstein */
-window.PREMIAZIONE=(b)=>{$('#premioSvg').innerHTML=b[2];$('#premioNome').textContent=b[1];$('#premio').hidden=false;return true};
+window.PREMIAZIONE=(b)=>{$('#premioSvg').innerHTML=b[2];$('#premioNome').textContent=b[1];const pr=$('#premioRob'),rk={duro:'tosto',gelo:'gelo',grazia:'grazia',stella:'stella'}[save.rob||'duro']||'tosto';if(DISEGNI[rk]){pr.src=DISEGNI[rk];pr.style.display='block';pr.classList.remove('balla');void pr.offsetWidth;pr.classList.add('balla')}$('#premio').hidden=false;if(mus){try{const fa=new Audio('suoni/festa-badge.mp3');fa.volume=.5;fa.play().catch(()=>{})}catch(e){}}return true};
 $('#premio').onclick=()=>{$('#premio').hidden=true;try{window.EJ&&window.EJ.consegnaOra&&window.EJ.consegnaOra()}catch(e){}}; /* un tocco sul badge e parte il video di Einstein */
 $('#endNext').onclick=()=>{$('#end').hidden=true;
   if(G.endless)return newGame({mode:1,lvl:1,endless:true});
