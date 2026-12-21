@@ -931,7 +931,7 @@ function pickTok(){
 }
 function pickNeeded(){const need=[];for(const n of G.necks)for(const it of n.items)if(it.gap&&!it.filled)need.push(it.tok);return need.length?pick(need):pickTok()}
 M[1]={aim:true,clips:()=>['intro_1'],help:()=>['aiuto_1','aiuto_guarda'],
-  init(){G.necks=[];G.maxN=[1,1,2,2,3][G.lvl-1];G.nsp=[5,6.5,8,9.5,11][G.lvl-1]*G.boost;spawnNeck(TOP+10);G.cur=pickTok();G.next=pickTok()},
+  init(){G.necks=[];G.maxN=1;G.nsp=[5,6.5,8,9.5,11][G.lvl-1]*G.boost;spawnNeck(TOP+10);G.cur=pickTok();G.next=pickTok()},
   update(dt){
     if(G.eins){ecUpdate(dt);return}
     G.pt=(G.pt||0)+dt;
