@@ -398,7 +398,7 @@ function drawEinsHelp(){const e=G&&G.eins;if(!e)return;
   if(e.kind==='bin'&&e.ph===1&&e.pt>1.3&&e.pt<1.9){const s=90/160,tapd=e.pt>1.5,hi=ezImg(tapd?'mano-tocca-2':'mano-tocca-1');if(hi)ctx.drawImage(hi,BIN.x-HAND.x*s,BIN.y-HAND.y*s,90,90)}
   if(e.kind==='bin'&&e.ph===1&&e.pt>.3&&e.pt<1.5&&G.cur){const k=Math.min(1,(e.pt-.3)/1.2),ex=BIN.x,ey=BIN.y-30,cx=573,cy=430,a=(1-k)*(1-k),b=2*(1-k)*k,c=k*k;drawBub(a*tp.x+b*cx+c*ex,a*tp.y+b*cy+c*ey,26*(1-k*.5),G.cur)}
   if(e.ph===1&&e.kind==='bin'){const ho=ecHole(e.need);if(ho)ecBrackets(ho,e.pt);if(ho&&e.pt<1.5){drawBub(ho.x,ho.y,29,e.need);const bc=ezImg('buco-chiama');if(bc)ctx.drawImage(bc,ho.x-36,ho.y-36,72,72)}}
-  if(e.ph===1&&e.kind==='swap'){const ho=ecHole(e.need);if(ho){ecBrackets(ho,e.pt);if(e.pt<1.5){drawBub(ho.x,ho.y,29,e.need);const bc=ezImg('buco-chiama');if(bc)ctx.drawImage(bc,ho.x-36,ho.y-36,72,72)}else if(G.cur){const k=Math.min(1,(e.pt-1.5)/1);drawBub(tp.x+(ho.x-tp.x)*k,tp.y+(ho.y-tp.y)*k,27+2*k,G.cur)}}}
+  if(e.ph===1&&e.kind==='swap'){const ho=ecHole(e.need);if(ho){ecBrackets(ho,e.pt);if(e.pt<1.5){drawBub(ho.x,ho.y,29,e.need);const bc=ezImg('buco-chiama');if(bc)ctx.drawImage(bc,ho.x-36,ho.y-36,72,72)}else if(G.cur){const k=Math.min(1,(e.pt-1.5)/1);drawBub(tp.x+(ho.x-tp.x)*k,tp.y+(ho.y-tp.y)*k,27+2*k,e.need)}}}
   if(e.kind==='swap'&&e.ph===2){const s2=90/160,bob=Math.sin(e.t*6)*6,hi=ezImg('mano-tocca-1');if(hi)ctx.drawImage(hi,pl.x-HAND.x*s2+4,pl.y-HAND.y*s2-40+bob,90,90)}
   if(e.kind==='swap'&&e.ph===1&&e.pt>1.5&&e.pt<2.5){const sp=ezImg('spunta-giusta');if(sp)ctx.drawImage(sp,tp.x-38,tp.y-38,76,76);const ho2=ecHole(e.need);if(ho2){const an=ezImg('anello-tocca');if(an)ctx.drawImage(an,ho2.x-48,ho2.y-48,96,96)}}
   if(e.kind==='swap'&&e.ph===1){
@@ -910,7 +910,7 @@ function drawHint(){if(!G||G.eins||!(G.hint>0)||G.state!=='play')return;const p=
 const M={};
 function makeUnit(l){
   const tpl=l<=3?'AB':pick(['AAB','ABB']);
-  const letters=[...new Set(tpl)],cs=shuffle(['r','b','y','g','v','o']),es=shuffle(pick([SEA,FRU]));
+  const letters=[...new Set(tpl)],cs=(()=>{const a=shuffle(['r','b','y','g','v','o']);const b=a.slice(1).find(c=>ecFar(T(a[0]),T(c)))||a[1];return [a[0],b]})(),es=shuffle(pick([SEA,FRU]));
   const kind='col';
   let toks;
   if(kind==='col')toks=letters.map((_,i)=>T(cs[i]));
@@ -919,7 +919,8 @@ function makeUnit(l){
   const map={};letters.forEach((c,i)=>map[c]=toks[i]);return[...tpl].map(c=>map[c]);
 }
 function spawnNeck(y){
-  const l=G.lvl,u=makeUnit(l),ul=u.length;let L=ul===2?6:6;
+  const l=G.lvl;let u=makeUnit(l);const ul=u.length;let L=ul===2?6:6;
+  {const gt=u[(L-1)%ul],have=[G.cur,G.next].filter(Boolean);if(have.length&&!have.some(h=>same(h,gt))){const tgt=pick(have),oth=u.find(t=>!same(t,gt));const oc=oth&&ecFar(tgt,oth)&&!same(oth,tgt)?oth:T(pick(['r','b','y','g','v','o'].filter(c=>c!==tgt.c&&ecFar(T(c),tgt))));u=u.map(t=>same(t,gt)?tgt:oc)}}
   const items=Array.from({length:L},(_,i)=>({tok:u[i%ul],gap:false,filled:false}));
   items[L-1].gap=true
   G.necks.push({y,items,sp:70,x0:CX-(L-1)*35,shk:0});
@@ -931,11 +932,12 @@ function pickTok(){
 }
 function pickNeeded(){const need=[];for(const n of G.necks)for(const it of n.items)if(it.gap&&!it.filled)need.push(it.tok);return need.length?pick(need):pickTok()}
 M[1]={aim:true,clips:()=>['intro_1'],help:()=>['aiuto_1','aiuto_guarda'],
-  init(){G.necks=[];G.maxN=1;G.nsp=5*G.boost;spawnNeck(TOP+10);G.cur=pickTok();G.next=pickTok()},
+  init(){G.necks=[];G.maxN=1;G.nsp=5*G.boost;spawnNeck(TOP+10);G.cur=pickTok();G.next=pickTok();
+    {const nd=G.necks[0].items.find(it=>it.gap).tok;if(G.lvl===1&&!G.endless&&!save.swT){G.next=nd;if(same(G.cur,nd)){const o=G.necks[0].items.find(it=>!same(it.tok,nd));G.cur=o?o.tok:T(nd.c==='r'?'b':'r')}}else if(!fits(G.cur)&&!fits(G.next))G.next=nd}},
   update(dt){
     if(G.eins){ecUpdate(dt);return}
     G.pt=(G.pt||0)+dt;
-    if(!save.swT&&G.lvl===1&&!G.endless&&G.pt>2.5&&!proj&&G.cur&&G.next){save.swT=1;store();ecStart('swap');return}
+    if(!save.swT&&G.lvl===1&&!G.endless&&G.pt>2.5&&!proj&&G.cur&&G.next&&!fits(G.cur)&&fits(G.next)){ecStart('swap');if(G.eins){save.swT=1;store()}return}
     for(const n of G.necks){n.y+=G.nsp*dt;if(n.shk>0)n.shk-=dt}
     for(const n of G.necks.slice())if(n.y>DANGER-10){G.necks.splice(G.necks.indexOf(n),1);n.items.forEach((it,i)=>burst(n.x0+i*n.sp,n.y,'r',5));loseHeart(CX,n.y,'Troppo in basso!')}
     const top=G.necks.reduce((m,n)=>Math.min(m,n.y),999);
@@ -1080,7 +1082,7 @@ function fire(tx,ty){if(proj||!G||G.state!=='play')return;const m=M[G.mode];
   if(G.mode===1&&G.cur&&!G.eins&&!fits(G.cur)&&G.next&&fits(G.next)&&(G.errN||0)<3){G.errN=(G.errN||0)+1;ecStart('swap');return}
   if(G.mode===4&&(G.nr>0||!G.cur))return;
   G.ang=aimAngle(tx,ty);const t=tip();
-  if(m.aim){const s=900;proj={x:t.x,y:t.y,vx:Math.sin(G.ang)*s,vy:-Math.cos(G.ang)*s,tok:G.cur};if(G.mode===1){G.cur=G.next;G.next=pickTok()}else G.cur=null}
+  if(m.aim){const s=900;proj={x:t.x,y:t.y,vx:Math.sin(G.ang)*s,vy:-Math.cos(G.ang)*s,tok:G.cur};if(G.mode===1){G.cur=G.next;G.next=pickTok();if(!fits(G.cur)&&!fits(G.next)&&G.necks.some(n=>n.items.some(it=>it.gap&&!it.filled)))G.next=pickNeeded()}else G.cur=null}
   else proj={x:t.x,y:t.y,tg:m.targetAt({x:tx,y:ty}),px:tx,py:ty,tok:T('y'),home:true};
   G.recoil=.15;sfx.shot()}
 function aimAngle(x,y){return Math.max(-1.3,Math.min(1.3,Math.atan2(x-PX,Math.max(10,PY-y))))}
@@ -1337,8 +1339,10 @@ const starSvg=(on)=>'<img alt="" src="'+DISEGNI[on?'stella-piena':'stella-vuota'
 function showEnd(){const won=G.state==='won';
   if(won&&!G.endless&&!G.lezDone){G.lezDone=1;const s0=G.hearts>=3?3:G.hearts===2?2:1,k0=G.mode+'-'+G.lvl;save.stars[k0]=Math.max(save.stars[k0]||0,s0);store();lzStart(G.mode,G.lvl,showEnd);return}
   if(won&&!G.endless){const s=G.hearts>=3?3:G.hearts===2?2:1,key=G.mode+'-'+G.lvl;save.stars[key]=Math.max(save.stars[key]||0,s);store();
-    if(tuttiFatti())fineAttivita(); /* niente «livello superato» né «rigioca»: si passa subito avanti (utente 20/12/2026) */
-    if(G.lvl<5)newGame({mode:G.mode,lvl:G.lvl+1});else openMap();return}
+    /* niente «livello superato» né «rigioca»: si passa subito avanti (utente 20/12/2026) */
+    if(G.lvl<5){newGame({mode:G.mode,lvl:G.lvl+1});return}
+    if(tuttiFatti()){musicStop();fineAttivita();return} /* finito: badge e video, il gioco non riparte dal livello 1 */
+    openMap();return}
   $('#end').hidden=false;$('#endNext').hidden=won&&!G.endless&&G.lvl===3&&G.mode===3;$('#endMap').hidden=true;$('#endSc').textContent=G.score;
   if(G.endless){if(G.score>save.best){save.best=G.score;store()}
     $('#endT').textContent='FINE DEL GIRO!';$('#endS').innerHTML='';$('#endP').textContent='Sei arrivato al giro '+(G.round+1)+'. Record: '+save.best;$('#endNext').textContent='ANCORA!';vo('fine_giro');return}
@@ -1352,12 +1356,11 @@ function showEnd(){const won=G.state==='won';
 /* ---------- fine di tutto il gioco: il menu (ej.js) sa che è finito da robottino-finita e manda la consegna di Einstein col video ---------- */
 const tuttiFatti=()=>[1].every(w=>[1,2,3,4,5].every(l=>(save.stars[w+'-'+l]||0)>0));
 function fineAttivita(){
-  try{localStorage.setItem('robottino-finita','1')}catch(e){}
-  if(window.EJ){const sc=document.createElement('script');sc.src='/giochi-junior/badge.js';
-    sc.onload=()=>{const b=(window.BADGE||[]).find(x=>x[0]==='robottino');if(b&&window.PREMIAZIONE)window.PREMIAZIONE(b,'/giochi-junior/')};document.head.appendChild(sc)}}
+  try{localStorage.setItem('robottino-finita','1')}catch(e){} /* è ej.js a mostrare il badge una sola volta e poi il video di Einstein */
+}
 /* la consegna disegnata dal gioco: la chiama ej.js e dopo, da solo, parte il video di Einstein */
 window.PREMIAZIONE=(b)=>{$('#premioSvg').innerHTML=b[2];$('#premioNome').textContent=b[1];$('#premio').hidden=false;return true};
-$('#premioOk').onclick=()=>{$('#premio').hidden=true};
+$('#premio').onclick=()=>{$('#premio').hidden=true;try{window.EJ&&window.EJ.consegnaOra&&window.EJ.consegnaOra()}catch(e){}}; /* un tocco sul badge e parte il video di Einstein */
 $('#endNext').onclick=()=>{$('#end').hidden=true;
   if(G.endless)return newGame({mode:1,lvl:1,endless:true});
   if(G.state==='won'){if(G.lvl<5)newGame({mode:G.mode,lvl:G.lvl+1});else if(G.mode<3)newGame({mode:G.mode===1?3:G.mode+1,lvl:1});else openMap()}else newGame({mode:G.mode,lvl:G.lvl})};
