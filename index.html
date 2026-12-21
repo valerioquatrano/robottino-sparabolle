@@ -920,15 +920,15 @@ function makeUnit(l){
 }
 function spawnNeck(y){
   const l=G.lvl;let u=makeUnit(l);const ul=u.length;let L=ul===2?6:6;
-  {const gt=u[(L-1)%ul],have=[G.cur,G.next].filter(Boolean);if(have.length&&!have.some(h=>same(h,gt))){const tgt=pick(have),oth=u.find(t=>!same(t,gt));const oc=oth&&ecFar(tgt,oth)&&!same(oth,tgt)?oth:T(pick(['r','b','y','g','v','o'].filter(c=>c!==tgt.c&&ecFar(T(c),tgt))));u=u.map(t=>same(t,gt)?tgt:oc)}}
+  {const gt=u[(L-1)%ul],have=[G.cur,G.next].filter(Boolean);if(have.length&&!have.some(h=>same(h,gt))){const dv=have.filter(h=>!G.lastGap||h.c!==G.lastGap),tgt=pick(dv.length&&Math.random()<.75?dv:have),oth=u.find(t=>!same(t,gt));const oc=oth&&ecFar(tgt,oth)&&!same(oth,tgt)?oth:T(pick(['r','b','y','g','v','o'].filter(c=>c!==tgt.c&&ecFar(T(c),tgt))));u=u.map(t=>same(t,gt)?tgt:oc)}}
   const items=Array.from({length:L},(_,i)=>({tok:u[i%ul],gap:false,filled:false}));
-  items[L-1].gap=true
+  items[L-1].gap=true;G.lastGap=items[L-1].tok.c;
   G.necks.push({y,items,sp:70,x0:CX-(L-1)*35,shk:0});
 }
 function pickTok(){
   const need=[];for(const n of G.necks)for(const it of n.items)if(it.gap&&!it.filled)need.push({t:it.tok,y:n.y});
   if(need.length&&Math.random()<(G.lvl<3?.9:.8)){need.sort((a,b)=>b.y-a.y);return Math.random()<.6?need[0].t:pick(need).t}
-  const all=[];for(const n of G.necks)for(const it of n.items)all.push(it.tok);return all.length?pick(all):T('r');
+  const all=[];for(const n of G.necks)for(const it of n.items)all.push(it.tok);return all.length?pick(all):T(pick(['r','b','y','g','v','o']));
 }
 function pickNeeded(){const need=[];for(const n of G.necks)for(const it of n.items)if(it.gap&&!it.filled)need.push(it.tok);return need.length?pick(need):pickTok()}
 M[1]={aim:true,clips:()=>['intro_1'],help:()=>['aiuto_1','aiuto_guarda'],
@@ -1082,7 +1082,7 @@ function fire(tx,ty){if(proj||!G||G.state!=='play')return;const m=M[G.mode];
   if(G.mode===1&&G.cur&&!G.eins&&!fits(G.cur)&&G.next&&fits(G.next)&&(G.errN||0)<3){G.errN=(G.errN||0)+1;ecStart('swap');return}
   if(G.mode===4&&(G.nr>0||!G.cur))return;
   G.ang=aimAngle(tx,ty);const t=tip();
-  if(m.aim){const s=900;proj={x:t.x,y:t.y,vx:Math.sin(G.ang)*s,vy:-Math.cos(G.ang)*s,tok:G.cur};if(G.mode===1){G.cur=G.next;G.next=pickTok();if(!fits(G.cur)&&!fits(G.next)&&G.necks.some(n=>n.items.some(it=>it.gap&&!it.filled)))G.next=pickNeeded()}else G.cur=null}
+  if(m.aim){const s=900;proj={x:t.x,y:t.y,vx:Math.sin(G.ang)*s,vy:-Math.cos(G.ang)*s,tok:G.cur};if(G.mode===1){G.cur=G.next;G.next=pickTok();if(same(G.next,G.cur))G.next=T(pick(['r','b','y','g','v','o'].filter(c=>c!==G.cur.c&&ecFar(T(c),G.cur))));if(!fits(G.cur)&&!fits(G.next)&&G.necks.some(n=>n.items.some(it=>it.gap&&!it.filled)))G.next=pickNeeded()}else G.cur=null}
   else proj={x:t.x,y:t.y,tg:m.targetAt({x:tx,y:ty}),px:tx,py:ty,tok:T('y'),home:true};
   G.recoil=.15;sfx.shot()}
 function aimAngle(x,y){return Math.max(-1.3,Math.min(1.3,Math.atan2(x-PX,Math.max(10,PY-y))))}
